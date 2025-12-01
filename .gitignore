@@ -1,1 +1,57 @@
 /.metadata/
+
+# Java
+
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# Diretórios de build
+
+target/
+bin/
+out/
+build/
+
+# IntelliJ IDEA
+
+.idea/
+*.iml
+
+# Eclipse
+
+.project
+.classpath
+.settings/
+
+# VS Code
+
+.vscode/
+
+# NetBeans
+
+/nbproject/private/
+/dist/
+/build/
+
+# Arquivos de ambiente / configuração local
+
+config.properties
+.env
+
+# Banco de dados local
+
+*.db
+*.sqlite
+
+# Sistema operacional
+
+.DS_Store
+Thumbs.db
+
+# Backup e temporários
+
+*.bak
+*.tmp
