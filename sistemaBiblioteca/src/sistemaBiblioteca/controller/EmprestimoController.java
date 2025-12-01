@@ -8,13 +8,7 @@ import java.util.Scanner;
 
 public class EmprestimoController {
 
-    private final EmprestimoService service;
-    private final Scanner scanner;
-
-    public EmprestimoController() {
-        this.service = new EmprestimoService();
-        this.scanner = new Scanner(System.in);
-    }
+    private final EmprestimoService service = new EmprestimoService();
 
     public void menuEmprestimos(Scanner sc) {
 
@@ -28,17 +22,18 @@ public class EmprestimoController {
             System.out.println("4 - Listar Empréstimos Ativos");
             System.out.println("5 - Listar Empréstimos Atrasados");
             System.out.println("0 - Voltar");
-            System.out.print("Escolha uma opção: ");
 
-            opcao = lerInt();
+            System.out.print("Escolha uma opção: ");
+            opcao = lerInt(sc);
+            sc.nextLine();
 
             switch (opcao) {
-                case 1 -> registrarEmprestimo();
-                case 2 -> registrarDevolucao();
-                case 3 -> renovarEmprestimo();
+                case 1 -> registrarEmprestimo(sc);
+                case 2 -> registrarDevolucao(sc);
+                case 3 -> renovarEmprestimo(sc);
                 case 4 -> listarAtivos();
                 case 5 -> listarAtrasados();
-                case 0 -> System.out.println("Voltando...");
+                case 0 -> {}
                 default -> System.out.println("Opção inválida!");
             }
 
@@ -48,12 +43,15 @@ public class EmprestimoController {
     // =====================================================================
     // 1 - Registrar Empréstimo
     // =====================================================================
-    private void registrarEmprestimo() {
+    private void registrarEmprestimo(Scanner sc) {
+
         System.out.print("ID do usuário: ");
-        int usuarioId = lerInt();
+        int usuarioId = lerInt(sc);
+        sc.nextLine();
 
         System.out.print("ID do livro: ");
-        int livroId = lerInt();
+        int livroId = lerInt(sc);
+        sc.nextLine();
 
         int idGerado = service.registrarEmprestimo(usuarioId, livroId);
 
@@ -67,9 +65,11 @@ public class EmprestimoController {
     // =====================================================================
     // 2 - Registrar Devolução
     // =====================================================================
-    private void registrarDevolucao() {
+    private void registrarDevolucao(Scanner sc) {
+
         System.out.print("ID do empréstimo: ");
-        int id = lerInt();
+        int id = lerInt(sc);
+        sc.nextLine();
 
         if (service.registrarDevolucao(id)) {
             System.out.println("Devolução registrada com sucesso!");
@@ -81,9 +81,11 @@ public class EmprestimoController {
     // =====================================================================
     // 3 - Renovar Empréstimo
     // =====================================================================
-    private void renovarEmprestimo() {
+    private void renovarEmprestimo(Scanner sc) {
+
         System.out.print("ID do empréstimo: ");
-        int id = lerInt();
+        int id = lerInt(sc);
+        sc.nextLine();
 
         if (service.renovarEmprestimo(id)) {
             System.out.println("Empréstimo renovado com sucesso!");
@@ -96,6 +98,7 @@ public class EmprestimoController {
     // 4 - Listar Empréstimos Ativos
     // =====================================================================
     private void listarAtivos() {
+
         List<Emprestimo> lista = service.listarEmprestimosAtivos();
 
         System.out.println("\n--- EMPRÉSTIMOS ATIVOS ---");
@@ -105,15 +108,14 @@ public class EmprestimoController {
             return;
         }
 
-        for (Emprestimo e : lista) {
-            exibirEmprestimo(e);
-        }
+        lista.forEach(this::exibirEmprestimo);
     }
 
     // =====================================================================
     // 5 - Listar Empréstimos Atrasados
     // =====================================================================
     private void listarAtrasados() {
+
         List<Emprestimo> lista = service.listarEmprestimosAtrasados();
 
         System.out.println("\n--- EMPRÉSTIMOS ATRASADOS ---");
@@ -123,20 +125,18 @@ public class EmprestimoController {
             return;
         }
 
-        for (Emprestimo e : lista) {
-            exibirEmprestimo(e);
-        }
+        lista.forEach(this::exibirEmprestimo);
     }
 
     // =====================================================================
-    // AUXILIARES
+    // AUXILIARES - VALIDAÇÃO
     // =====================================================================
-    private int lerInt() {
-        while (!scanner.hasNextInt()) {
-            System.out.print("Valor inválido, tente novamente: ");
-            scanner.next();
+    private int lerInt(Scanner sc) {
+        while (!sc.hasNextInt()) {
+            System.out.println("Opção inválida");
+            sc.next();
         }
-        return scanner.nextInt();
+        return sc.nextInt();
     }
 
     private void exibirEmprestimo(Emprestimo e) {
