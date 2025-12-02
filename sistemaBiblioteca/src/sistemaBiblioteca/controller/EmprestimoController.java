@@ -41,7 +41,7 @@ public class EmprestimoController {
     }
 
     // =====================================================================
-    // 1 - Registrar Empréstimo
+    // Registrar Empréstimo
     // =====================================================================
     private void registrarEmprestimo(Scanner sc) {
 
@@ -63,7 +63,7 @@ public class EmprestimoController {
     }
 
     // =====================================================================
-    // 2 - Registrar Devolução
+    // Registrar Devolução
     // =====================================================================
     private void registrarDevolucao(Scanner sc) {
 
@@ -79,7 +79,7 @@ public class EmprestimoController {
     }
 
     // =====================================================================
-    // 3 - Renovar Empréstimo
+    // Renovar Empréstimo
     // =====================================================================
     private void renovarEmprestimo(Scanner sc) {
 
@@ -95,7 +95,7 @@ public class EmprestimoController {
     }
 
     // =====================================================================
-    // 4 - Listar Empréstimos Ativos
+    // Listar Empréstimos Ativos
     // =====================================================================
     private void listarAtivos() {
 
@@ -112,7 +112,7 @@ public class EmprestimoController {
     }
 
     // =====================================================================
-    // 5 - Listar Empréstimos Atrasados
+    // Listar Empréstimos Atrasados
     // =====================================================================
     private void listarAtrasados() {
 

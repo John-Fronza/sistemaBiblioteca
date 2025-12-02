@@ -10,14 +10,11 @@ public class Emprestimo {
 
     private LocalDate dataEmprestimo;
     private LocalDate dataDevolucaoPrevista;
-    private LocalDate dataDevolucaoReal; // pode ser null enquanto não devolvido
+    private LocalDate dataDevolucaoReal;
 
     private boolean devolvido = false;
-    private boolean renovado = false; // usuário só pode renovar 1 vez
+    private boolean renovado = false;
 
-    // =====================
-    // Getters e Setters
-    // =====================
 
     public int getId() {
         return id;

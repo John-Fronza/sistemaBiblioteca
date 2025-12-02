@@ -26,12 +26,8 @@ public class EmprestimoService {
         this.livroDAO = new LivroDAO();
     }
 
-    /**
-     * Registra um novo empréstimo.
-     * Retorna o id do empréstimo criado (>0) em sucesso, ou -1 em falha.
-     */
+
     public int registrarEmprestimo(int usuarioId, int livroId) {
-        // 1) verificar usuário
         Optional<Usuario> optUser = usuarioDAO.buscarPorId(usuarioId);
         if (optUser.isEmpty()) {
             System.out.println("Usuário não encontrado.");
@@ -44,7 +40,6 @@ public class EmprestimoService {
             return -1;
         }
 
-        // 2) verificar livro
         Optional<Livro> optLivro = livroDAO.buscarPorId(livroId);
         if (optLivro.isEmpty()) {
             System.out.println("Livro não encontrado.");
@@ -52,26 +47,22 @@ public class EmprestimoService {
         }
         Livro livro = optLivro.get();
 
-        // 3) verificar disponibilidade do livro
         if (!livro.disponivelParaEmprestimo()) {
             System.out.println("Livro não disponível para empréstimo.");
             return -1;
         }
 
-        // 4) verificar se usuário tem empréstimo em atraso
         if (emprestimoDAO.usuarioTemAtraso(usuarioId)) {
             System.out.println("Usuário possui empréstimo atrasado e não pode realizar novos empréstimos.");
             return -1;
         }
 
-        // 5) verificar limite de empréstimos ativos
         int ativos = emprestimoDAO.contarEmprestimosAtivos(usuarioId);
         if (ativos >= MAX_EMPRESTIMOS_POR_USUARIO) {
             System.out.println("Usuário já possui " + ativos + " empréstimos ativos (limite = " + MAX_EMPRESTIMOS_POR_USUARIO + ").");
             return -1;
         }
 
-        // 6) construir objeto Emprestimo
         Emprestimo emp = new Emprestimo();
         emp.setUsuarioId(usuarioId);
         emp.setLivroId(livroId);
@@ -82,27 +73,22 @@ public class EmprestimoService {
         emp.setDevolvido(false);
         emp.setRenovado(false);
 
-        // 7) persistir empréstimo (inserir e obter id)
         int emprestimoId = emprestimoDAO.inserir(emp);
         if (emprestimoId <= 0) {
             System.out.println("Falha ao registrar empréstimo no banco.");
             return -1;
         }
 
-        // 8) atualizar o livro (diminuir disponíveis e incrementar totalEmprestimos)
         boolean livroAtualizado;
-        // preferir usar regras de model:
         if (livro.registrarEmprestimo()) {
             livroAtualizado = livroDAO.atualizar(livro);
         } else {
-            // se registrarEmprestimo retornou false (improvável, pois já testamos), desfazer empréstimo:
             emprestimoDAO.deletar(emprestimoId);
             System.out.println("Erro ao registrar empréstimo: livro não pôde ser atualizado.");
             return -1;
         }
 
         if (!livroAtualizado) {
-            // tentativa de desfazer: deletar empréstimo criado
             emprestimoDAO.deletar(emprestimoId);
             System.out.println("Erro ao atualizar dados do livro; operação revertida.");
             return -1;
@@ -111,10 +97,6 @@ public class EmprestimoService {
         return emprestimoId;
     }
 
-    /**
-     * Registra devolução: marca devolvido=true, dataDevolucaoReal, atualiza livro.
-     * Retorna true se sucesso.
-     */
     public boolean registrarDevolucao(int emprestimoId) {
         Optional<Emprestimo> opt = emprestimoDAO.buscarPorId(emprestimoId);
         if (opt.isEmpty()) {
@@ -136,7 +118,6 @@ public class EmprestimoService {
 
         Livro livro = optLivro.get();
 
-        // marcar devolução no empréstimo
         emp.setDevolvido(true);
         emp.setDataDevolucaoReal(LocalDate.now());
 
@@ -146,7 +127,6 @@ public class EmprestimoService {
             return false;
         }
 
-        // ajustar livro (registrar devolução no model + persistir)
         livro.registrarDevolucao();
         boolean atualizadoLivro = livroDAO.atualizar(livro);
         if (!atualizadoLivro) {
@@ -157,13 +137,6 @@ public class EmprestimoService {
         return true;
     }
 
-    /**
-     * Renova um empréstimo (soma PRAZO_DIAS à data prevista).
-     * Regras:
-     * - só se não devolvido
-     * - não pode ter sido renovado antes (apenas 1 renovação)
-     * - usuário não pode estar atrasado (antoa)
-     */
     public boolean renovarEmprestimo(int emprestimoId) {
         Optional<Emprestimo> opt = emprestimoDAO.buscarPorId(emprestimoId);
         if (opt.isEmpty()) {
@@ -182,14 +155,12 @@ public class EmprestimoService {
             return false;
         }
 
-        // verificar se o usuário está com atraso em qualquer outro empréstimo
         int usuarioId = emp.getUsuarioId();
         if (emprestimoDAO.usuarioTemAtraso(usuarioId)) {
             System.out.println("Usuário possui empréstimo atrasado; renovação não permitida.");
             return false;
         }
 
-        // efetiva renovação
         emp.setRenovado(true);
         emp.setDataDevolucaoPrevista(emp.getDataDevolucaoPrevista().plusDays(PRAZO_DIAS));
 
@@ -205,7 +176,6 @@ public class EmprestimoService {
     // ============================
 
     public List<Emprestimo> listarEmprestimosAtivos() {
-        // Podemos listar todos e filtrar, ou criar método no DAO para listar apenas ativos.
         List<Emprestimo> todos = emprestimoDAO.listarTodos();
         return todos.stream().filter(e -> !e.isDevolvido()).toList();
     }

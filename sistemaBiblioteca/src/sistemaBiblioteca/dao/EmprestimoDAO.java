@@ -1,10 +1,9 @@
 package sistemaBiblioteca.dao;
 
 import sistemaBiblioteca.model.Emprestimo;
-import sistemaBiblioteca.dao.Conexao; // Conexao já existe no seu projeto
+
 
 import java.sql.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -12,7 +11,7 @@ import java.util.Optional;
 public class EmprestimoDAO {
 
     // ======================================
-    // MAPEAR RESULTSET → OBJETO
+    // MAPEAR RESULTSET OBJETO
     // ======================================
     private Emprestimo mapResultSetToEmprestimo(ResultSet rs) throws SQLException {
         Emprestimo e = new Emprestimo();
@@ -36,7 +35,7 @@ public class EmprestimoDAO {
     }
 
     // ======================================
-    // INSERIR NOVO EMPRÉSTIMO (retorna id gerado ou -1)
+    // INSERIR NOVO EMPRÉSTIMO 
     // ======================================
     public int inserir(Emprestimo e) {
         String sql = """
@@ -78,7 +77,7 @@ public class EmprestimoDAO {
     }
 
     // ======================================
-    // BUSCAR POR ID (Optional)
+    // BUSCAR POR ID
     // ======================================
     public Optional<Emprestimo> buscarPorId(int id) {
         String sql = "SELECT * FROM emprestimo WHERE id = ?";
@@ -120,7 +119,7 @@ public class EmprestimoDAO {
     }
 
     // ======================================
-    // ATUALIZAR (renovar / devolver)
+    // ATUALIZAR
     // ======================================
     public boolean atualizar(Emprestimo e) {
         String sql = """
@@ -176,7 +175,7 @@ public class EmprestimoDAO {
     // MÉTODOS ÚTEIS PARA REGRAS DE NEGÓCIO
     // ======================================
 
-    // conta empréstimos não devolvidos do usuário
+
     public int contarEmprestimosAtivos(int usuarioId) {
         String sql = "SELECT COUNT(*) FROM emprestimo WHERE usuario_id = ? AND devolvido = 0";
 
@@ -194,7 +193,7 @@ public class EmprestimoDAO {
         return 0;
     }
 
-    // verifica se o usuário tem algum empréstimo atrasado
+
     public boolean usuarioTemAtraso(int usuarioId) {
         String sql = """
             SELECT COUNT(*) 
@@ -218,7 +217,7 @@ public class EmprestimoDAO {
         return false;
     }
 
-    // verifica se um empréstimo já foi renovado
+
     public boolean jaRenovou(int emprestimoId) {
         String sql = "SELECT renovado FROM emprestimo WHERE id = ?";
 

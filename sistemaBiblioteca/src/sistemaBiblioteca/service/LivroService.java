@@ -34,13 +34,11 @@ public class LivroService {
             return false;
         }
 
-        // Exemplares não podem ser zero ou negativos
         if (livro.getExemplaresTotais() <= 0) {
             System.out.println("O número total de exemplares deve ser maior que zero.");
             return false;
         }
 
-        // Disponíveis deve começar igual ao total se não setado manualmente
         if (livro.getExemplaresDisponiveis() < 0 || livro.getExemplaresDisponiveis() > livro.getExemplaresTotais()) {
             System.out.println("Quantidade de exemplares disponíveis inválida.");
             return false;
@@ -79,7 +77,6 @@ public class LivroService {
             return false;
         }
 
-        // Algumas regras simples
         if (livro.getTitulo() == null || livro.getTitulo().isBlank()) {
             System.out.println("Título não pode ser vazio.");
             return false;
@@ -90,7 +87,6 @@ public class LivroService {
             return false;
         }
 
-        // Ajustar exemplares disponíveis se necessário
         if (livro.getExemplaresDisponiveis() > livro.getExemplaresTotais()) {
             livro.setExemplaresDisponiveis(livro.getExemplaresTotais());
         }
@@ -99,7 +95,7 @@ public class LivroService {
     }
 
     // ================================
-    // DELETAR (físico)
+    // DELETAR 
     // ================================
     public boolean deletarLivro(int id) {
         return livroDAO.deletar(id);

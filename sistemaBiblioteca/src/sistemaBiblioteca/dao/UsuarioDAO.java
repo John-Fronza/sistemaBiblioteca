@@ -72,7 +72,6 @@ public class UsuarioDAO {
 	//Listar usuários
 	//======================
 	public List<Usuario> listarTodos(){
-		System.out.println("DEBUG: iniciando consulta no banco");
 		List<Usuario> lista = new ArrayList<>();
 		String sql = "SELECT * FROM usuario";
 		
@@ -80,10 +79,9 @@ public class UsuarioDAO {
 			PreparedStatement stmt = conn.prepareStatement(sql);
 			ResultSet rs = stmt.executeQuery()){
 			
-			System.out.println("Executando consulta de usuários...");
 			
 			while (rs.next()) {
-				System.out.println("Lendo usuário ID = " + rs.getInt("id"));
+//				System.out.println("Lendo usuário ID = " + rs.getInt("id"));
 				lista.add(mapResultSetToUsuario(rs));
 			}
 			

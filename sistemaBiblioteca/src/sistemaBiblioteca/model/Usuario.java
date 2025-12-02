@@ -49,22 +49,16 @@ public class Usuario {
 	public void desativar() {
 		ativo = false;
 	}
+
 	@Override
 	public String toString() {
-		StringBuilder builder = new StringBuilder();
-		builder.append("Usuario [id=");
-		builder.append(id);
-		builder.append(", nome=");
-		builder.append(nome);
-		builder.append(", email=");
-		builder.append(email);
-		builder.append(", telefone=");
-		builder.append(telefone);
-		builder.append(", ativo=");
-		builder.append(ativo);
-		builder.append("]");
-		return builder.toString();
+	    return String.format(
+	        "ID:%d | Nome:%s | Email:%s | Telefone:%s | Ativo:%s",
+	        id, nome, email, telefone,
+	        ativo ? "Sim" : "Não"
+	    );
 	}
+
 	
 	
 }

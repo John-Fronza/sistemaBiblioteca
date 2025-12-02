@@ -10,7 +10,7 @@ import java.util.Optional;
 public class LivroDAO {
 
     // ======================
-    // Mapear ResultSet → Livro
+    // Mapear ResultSet Livro
     // ======================
     private Livro mapResultSetToLivro(ResultSet rs) throws SQLException {
         Livro l = new Livro();
@@ -55,7 +55,7 @@ public class LivroDAO {
     }
 
     // ======================
-    // Buscar por ID (Optional)
+    // Buscar por ID 
     // ======================
     public Optional<Livro> buscarPorId(int id) {
         String sql = "SELECT * FROM livro WHERE id = ?";
@@ -134,7 +134,7 @@ public class LivroDAO {
     }
 
 	 // ======================
-	 // DELETAR LIVRO (FÍSICO)
+	 // DELETAR LIVRO 
 	 // ======================
 	 public boolean deletar(int id) {
 	     String sql = "DELETE FROM livro WHERE id = ?";
